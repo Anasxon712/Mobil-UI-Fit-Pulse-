@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FitPulse.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+<link rel="icon" href="img/fitpulse_icon_clean.png" type="img">
+</head>
+<body>
+  <!-- Welcome Modal -->
+  <div class="welcome-modal" id="welcomeModal">
+    <div class="welcome-modal-bg"></div>
+    <div class="welcome-modal-content">
+      <div style="text-align: center; margin-bottom: 32px;">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent) 0%, #059669 100%); border-radius: 24px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+        </div>
+        <h1 class="font-display" style="font-size: 28px; font-weight: 700; margin-bottom: 8px;">FitPulse</h1>
+        <p style="color: var(--fg-muted);">Salomatlik va fitness kuzatuvchisi</p>
+      </div>
+      
+      <div style="margin-bottom: 24px;">
+        <label style="display: block; font-size: 14px; font-weight: 500; margin-bottom: 10px; color: var(--fg-muted);">Ismingizni kiriting</label>
+        <input type="text" class="input-field" id="nameInput" placeholder="Ismingiz..." maxlength="20" autocomplete="off">
+      </div>
+      
+      <button class="btn-primary" id="startBtn" disabled>Boshlash</button>
+      
+      <p style="text-align: center; margin-top: 16px; font-size: 13px; color: var(--fg-muted);">
+        Ma'lumotlar ushbu qurilmada saqlanadi
+      </p>
+    </div>
+  </div>
+
+  <!-- App Container -->
+  <div class="app-container" id="appContainer">
+    <div class="app-bg"></div>
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="user-greeting">
+        <p style="color: var(--fg-muted); font-size: 14px;">Xayrli kun,</p>
+        <h1 class="font-display" style="font-size: 24px; font-weight: 700;" id="userName">Foydalanuvchi</h1>
+      </div>
+      <div style="position: relative;" class="user-greeting">
+        <div style="width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; cursor: pointer;" id="avatarBtn">
+          <span class="font-display" style="font-size: 20px; font-weight: 600;" id="userInitial">F</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <!-- Home Page -->
+      <div class="page active" id="homePage">
+        
+        <!-- Progress Card -->
+        <div class="progress-card fade-in">
+          <div style="display: flex; align-items: center; gap: 20px;">
+            <div class="circular-progress">
+              <svg width="160" height="160" viewBox="0 0 160 160">
+                <defs>
+                  <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color: #22c55e"/>
+                    <stop offset="100%" style="stop-color: #059669"/>
+                  </linearGradient>
+                </defs>
+                <circle class="progress-bg" cx="80" cy="80" r="70"/>
+                <circle class="progress-bar" id="progressBar" cx="80" cy="80" r="70"/>
+              </svg>
+              <div class="progress-inner">
+                <span class="font-display" style="font-size: 36px; font-weight: 700;" id="caloriesDisplay">0</span>
+                <span style="color: var(--fg-muted); font-size: 13px;">kcal</span>
+              </div>
+            </div>
+            <div style="flex: 1;">
+              <p style="color: var(--fg-muted); font-size: 14px; margin-bottom: 4px;">Bugungi maqsad</p>
+              <p class="font-display" style="font-size: 28px; font-weight: 700;"><span id="currentCal">0</span> / <span id="goalCal">2000</span></p>
+              <div style="margin-top: 12px;">
+                <div style="display: flex; gap: 4px; margin-bottom: 8px;">
+                  <div style="height: 4px; flex: 1; background: var(--accent); border-radius: 2px;" id="progressBar1"></div>
+                  <div style="height: 4px; flex: 1; background: var(--bg-elevated); border-radius: 2px;" id="progressBar2"></div>
+                  <div style="height: 4px; flex: 1; background: var(--bg-elevated); border-radius: 2px;" id="progressBar3"></div>
+                  <div style="height: 4px; flex: 1; background: var(--bg-elevated); border-radius: 2px;" id="progressBar4"></div>
+                </div>
+                <p style="color: var(--fg-muted); font-size: 12px;"><span id="percentDisplay">0</span>% tugatildi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+          <div class="stat-card fade-in stagger-1">
+            <div class="stat-icon" style="background: rgba(239, 68, 68, 0.15);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+              </svg>
+            </div>
+            <p class="font-display" style="font-size: 20px; font-weight: 700;" id="heartRate">72</p>
+            <p style="color: var(--fg-muted); font-size: 11px;">bpm</p>
+          </div>
+          <div class="stat-card fade-in stagger-2">
+            <div class="stat-icon" style="background: rgba(249, 115, 22, 0.15);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 20V10M12 20V4M6 20v-6"/>
+              </svg>
+            </div>
+            <p class="font-display" style="font-size: 20px; font-weight: 700;" id="stepsCount">0</p>
+            <p style="color: var(--fg-muted); font-size: 11px;">qadamlar</p>
+          </div>
+          <div class="stat-card fade-in stagger-3">
+            <div class="stat-icon" style="background: rgba(34, 197, 94, 0.15);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12,6 12,12 16,14"/>
+              </svg>
+            </div>
+            <p class="font-display" style="font-size: 20px; font-weight: 700;" id="activeMinutes">0</p>
+            <p style="color: var(--fg-muted); font-size: 11px;">daqiqfa</p>
+          </div>
+        </div>
+
+        <!-- Weekly Progress -->
+        <div class="progress-card fade-in stagger-2" style="padding: 20px;">
+          <p class="font-display" style="font-weight: 600; margin-bottom: 16px;">Haftalik faollik</p>
+          <div class="week-days" id="weekDays"></div>
+          <p style="color: var(--fg-muted); font-size: 13px; text-align: center;"><span id="weekProgress">0</span>/7 kun faol</p>
+        </div>
+
+        <!-- Water Tracker -->
+        <div class="water-tracker fade-in stagger-3">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <p class="font-display" style="font-weight: 600;">Suv ichish</p>
+            <span style="color: var(--accent); font-weight: 500;" id="waterCount">0/8 stakan</span>
+          </div>
+          <div class="water-glasses" id="waterGlasses"></div>
+        </div>
+
+        <!-- Workouts Section -->
+        <div class="section-header fade-in stagger-4">
+          <p class="font-display" style="font-weight: 600;">Mashqlar</p>
+          <button style="background: none; border: none; color: var(--accent); font-size: 14px; cursor: pointer;">Barchasi</button>
+        </div>
+
+        <div class="workout-list" id="workoutList"></div>
+      </div>
+
+      <!-- Stats Page -->
+      <div class="page" id="statsPage">
+        <div style="padding: 0 20px;">
+          <h2 class="font-display" style="font-size: 24px; font-weight: 700; margin-bottom: 24px;">Statistika</h2>
+          
+          <div class="progress-card">
+            <p style="color: var(--fg-muted); font-size: 14px; margin-bottom: 8px;">Bu oy</p>
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;">
+              <div>
+                <p class="font-display" style="font-size: 32px; font-weight: 700; color: var(--accent);" id="monthWorkouts">0</p>
+                <p style="color: var(--fg-muted); font-size: 13px;">mashq</p>
+              </div>
+              <div>
+                <p class="font-display" style="font-size: 32px; font-weight: 700;" id="monthCalories">0</p>
+                <p style="color: var(--fg-muted); font-size: 13px;">kcal</p>
+              </div>
+              <div>
+                <p class="font-display" style="font-size: 32px; font-weight: 700;" id="monthTime">0</p>
+                <p style="color: var(--fg-muted); font-size: 13px;">soat</p>
+              </div>
+              <div>
+                <p class="font-display" style="font-size: 32px; font-weight: 700;" id="monthStreak">0</p>
+                <p style="color: var(--fg-muted); font-size: 13px;">kun seriya</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-card" style="margin-top: 16px;">
+            <p class="font-display" style="font-weight: 600; margin-bottom: 16px;">Eng yaxshi natijalar</p>
+            <div style="display: flex; flex-direction: column; gap: 16px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--fg-muted);">Eng uzun mashq</span>
+                <span class="font-display" style="font-weight: 600;" id="longestWorkout">0 daqiqa</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--fg-muted);">Eng ko'p kaloriya</span>
+                <span class="font-display" style="font-weight: 600;" id="maxCalories">0 kcal</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span style="color: var(--fg-muted);">Eng ko'p suv</span>
+                <span class="font-display" style="font-weight: 600;" id="maxWater">0 stakan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile Page -->
+      <div class="page" id="profilePage">
+        <div style="padding: 0 20px;">
+          <h2 class="font-display" style="font-size: 24px; font-weight: 700; margin-bottom: 24px;">Profil</h2>
+          
+          <div style="text-align: center; margin-bottom: 32px;">
+            <div style="width: 100px; height: 100px; border-radius: 28px; background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
+              <span class="font-display" style="font-size: 40px; font-weight: 700;" id="profileInitial">F</span>
+            </div>
+            <h3 class="font-display" style="font-size: 24px; font-weight: 700;" id="profileName">Foydalanuvchi</h3>
+            <p style="color: var(--fg-muted);">FitPulse a'zosi</p>
+          </div>
+
+          <div class="settings-item" id="changeNameBtn">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Ismni o'zgartirish</span>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <div class="settings-item" id="setGoalBtn">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="6"/>
+                <circle cx="12" cy="12" r="2"/>
+              </svg>
+              <span>Kunlik maqsad: <span id="goalDisplay">2000</span> kcal</span>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--fg-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </div>
+
+          <div class="settings-item" id="resetBtn">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+              </svg>
+              <span style="color: var(--danger);">Ma'lumotlarni tozalash</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-item active" data-page="homePage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+          <span>Bosh sahifa</span>
+        </button>
+        <button class="nav-item" data-page="statsPage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Statistika</span>
+        </button>
+        <button class="nav-item" data-page="profilePage">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Profil</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Timer Modal -->
+  <div class="timer-modal" id="timerModal">
+    <div class="timer-modal-bg" id="timerModalBg"></div>
+    <div class="timer-content">
+      <p class="font-display" style="font-size: 20px; font-weight: 600; margin-bottom: 8px;" id="workoutTitle">Mashq</p>
+      <p style="color: var(--fg-muted); margin-bottom: 32px;" id="workoutSubtitle">Tayyorlanmoqda...</p>
+      
+      <div class="timer-circle">
+        <svg viewBox="0 0 280 280">
+          <circle class="timer-progress-bg" cx="140" cy="140" r="130"/>
+          <circle class="timer-progress-bar" id="timerProgressBar" cx="140" cy="140" r="130"/>
+        </svg>
+        <div class="timer-display">
+          <span class="timer-time" id="timerDisplay">00:00</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 12px; justify-content: center;">
+        <button class="btn-secondary" id="cancelTimerBtn">Bekor qilish</button>
+        <button class="btn-primary" style="width: auto; padding: 12px 32px;" id="startTimerBtn">Boshlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Goal Modal -->
+  <div class="welcome-modal" id="goalModal">
+    <div class="welcome-modal-bg" id="goalModalBg"></div>
+    <div class="welcome-modal-content">
+      <h3 class="font-display" style="font-size: 20px; font-weight: 600; margin-bottom: 20px;">Kunlik kaloriya maqsadi</h3>
+      <input type="number" class="input-field" id="goalInput" placeholder="Masalan: 2000" min="500" max="5000">
+      <button class="btn-primary" style="margin-top: 16px;" id="saveGoalBtn">Saqlash</button>
+    </div>
+  </div>
+  
+<script src="./script.js"></script>
+</body>
+</html>
